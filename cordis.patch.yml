@@ -1,0 +1,5 @@
+# DSH bundle patch: inserts this plugin into a profile's plugin layer stack.
+# Installed with: dsh plugin --profile <profile> add <package-or-tarball>
+- insert:
+    - id: skill-xiaohongshu-publish
+      name: '@chenhao6682108/dsh-skill-xiaohongshu-publish'

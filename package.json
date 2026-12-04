@@ -1,0 +1,49 @@
+{
+  "name": "@chenhao6682108/dsh-skill-xiaohongshu-publish",
+  "version": "0.1.0",
+  "description": "Xiaohongshu (RedNote) note publishing toolkit for DSH: drive the creator platform through your local Chrome + opencli Browser Bridge to generate cover cards, upload images, fill title/body, add topics, publish via the xhs-publish-btn component, save drafts for confirmation, and handle review/rate-limit appeals; also covers posting and checking comments. No credentials are ever stored.",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "xiaohongshu",
+    "rednote",
+    "redbook",
+    "publish",
+    "content"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.1.2-rc.1 <0.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenhao6682108/dsh-skill-xiaohongshu-publish.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "readmeFilename": "README.zh.md"
+}

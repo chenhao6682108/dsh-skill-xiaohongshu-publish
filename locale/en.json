@@ -1,0 +1,7 @@
+{
+  "name": "dsh-skill-xiaohongshu-publish",
+  "tagline": "Publish and manage Xiaohongshu (RedNote) notes from your local Chrome",
+  "description": "Xiaohongshu (RedNote) note publishing toolkit for DSH: prepare 3:4 cover cards, upload images, fill title/body/topics, save drafts for confirmation, publish via the xhs-publish-btn component, handle review and rate-limit appeals, and post/check comments — all through your logged-in local Chrome, never storing credentials.",
+  "homepage": "https://github.com/chenhao6682108/dsh-skill-xiaohongshu-publish",
+  "license": "MIT"
+}
