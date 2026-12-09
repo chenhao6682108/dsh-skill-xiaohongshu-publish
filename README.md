@@ -6,22 +6,32 @@ Ships the `xiaohongshu-publish` skill as an installable [DeepSeek Harness](https
 
 It stores no credentials, uploads no passwords, and makes no network requests itself — all browsing happens in your own browser.
 
+## Version compatibility (important)
+
+| Plugin | DSH | Browser tool surface |
+|---|---|---|
+| **0.2.x (current)** | `>=0.2.0-rc.1 <0.3.0` | Only `browser_index` / `browser_call`; the real work happens through actions such as `opencli.run`, `act.*` and `script.evaluate` |
+| 0.1.x (legacy) | `>=0.1.2-rc.1 <0.2.0` | Old flat tools `browser_open` / `browser_opencli_status` / `browser xhs …` |
+
+Since 0.2.0 the skill body targets DSH 0.2.x: everything goes through `browser_index` / `browser_call`, and publishing is a single opencli `xiaohongshu publish` run (`--card-text` text cards, `--images`, `--topics`, `--draft`). Do **not** use the 0.1.x command style on 0.2.x.
+
 ## What the skill does
 
 | Capability | Detail |
 |---|---|
-| Publish image-text notes | Generate 3:4 cover cards → upload images → fill title/body/topics → **draft confirmation** → publish via the `xhs-publish-btn` component |
-| Draft-confirm workflow | Save a draft for user review first, publish the final version after confirmation (default flow) |
-| Review / rate-limit handling | Check note status, read the "view revision advice" violation details, delete & re-publish a compliant version, App appeal path |
-| Comments | Open notes with `xsec_token`, post comments, check comments via comment manager; pinning requires the App (web UI has no entry) |
-| Card templates | `scripts/gen_cards.cjs`: render 3:4 (1080×1440) tip cards with Playwright, edit content and re-run |
+| Publish image-text notes | Text-card images (`--card-text` + `--card-style`, 21 styles) or local images (`--images`, up to 9) → title/body/topics → draft confirmation → publish |
+| Draft-confirm workflow | Save a draft with `--draft` for review, then publish the final version without `--draft` (default flow) |
+| Review / rate-limit handling | `creator-notes` / `creator-note-detail` for status and metrics, `note` for the public page, `delete-note` (dry-run by default) for a compliant re-publish, App appeal path |
+| Comments | `comments` to read (needs the full `xsec_token` URL), UI path to post, comment manager to delete; pinning requires the App |
+| Card templates | Prefer `--card-text`; custom brand cards via `scripts/gen_cards.cjs` (Playwright, 1080×1440, finds playwright in the DSH profile automatically) |
 
 ## Requirements
 
-- **Chrome** logged in to `creator.xiaohongshu.com` (publishing) and `www.xiaohongshu.com` (comments)
-- **opencli** daemon running + Browser Bridge extension **v1.0.27+** (v1.0.23 has the file-chooser upload bug)
-- **playwright** (card script only), e.g. `~/.dsh/profiles/web/node_modules/playwright`
-- Windows / macOS
+- **DSH 0.2.x** (`engines.dsh: >=0.2.0-rc.1 <0.3.0`);
+- **Chrome** logged in to `creator.xiaohongshu.com` (publishing) and `www.xiaohongshu.com` (comments);
+- **opencli** daemon running + Browser Bridge extension **v1.0.27+** (v1.0.23 has the file-chooser upload bug), reached through the browser plugin's `opencli.*` actions;
+- **playwright** (card script only); the script looks in `~/.dsh/profiles/web/node_modules` by itself;
+- Windows / macOS.
 
 ## Install
 
@@ -37,8 +47,8 @@ Uninstall: `dsh plugin --profile web remove @chenhao6682108/dsh-skill-xiaohongsh
 
 ## First run
 
-1. Ensure the opencli extension is connected (`opencli doctor`);
-2. Ensure Chrome is logged into the Xiaohongshu creator platform;
+1. Ensure the opencli extension is connected: `browser_call {action:"opencli.status"}` shows `[OK] Extension: connected` (or run `opencli doctor`);
+2. Ensure Chrome is logged into the Xiaohongshu creator platform (`opencli xiaohongshu whoami` returns your account);
 3. Hand the copy and images to the model — it will save a draft for your confirmation before publishing.
 
 ## Security

@@ -1,7 +1,7 @@
 {
   "name": "@chenhao6682108/dsh-skill-xiaohongshu-publish",
-  "version": "0.1.0",
-  "description": "Xiaohongshu (RedNote) note publishing toolkit for DSH: drive the creator platform through your local Chrome + opencli Browser Bridge to generate cover cards, upload images, fill title/body, add topics, publish via the xhs-publish-btn component, save drafts for confirmation, and handle review/rate-limit appeals; also covers posting and checking comments. No credentials are ever stored.",
+  "version": "0.2.0",
+  "description": "Xiaohongshu (RedNote) note publishing toolkit for DSH 0.2.x: drive the creator platform through your local Chrome + opencli Browser Bridge with the indexed browser_index / browser_call tools. Covers preflight (daemon + extension + login), text-card or image publishing, title/body/topics, draft-first confirmation, review and rate-limit handling, and comment reading/posting. No credentials are ever stored.",
   "keywords": [
     "deepseek",
     "harness",
@@ -34,7 +34,7 @@
   ],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.1.2-rc.1 <0.2.0"
+    "dsh": ">=0.2.0-rc.1 <0.3.0"
   },
   "repository": {
     "type": "git",

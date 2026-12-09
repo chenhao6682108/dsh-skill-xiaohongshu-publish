@@ -6,22 +6,32 @@
 
 不保存任何账号凭据、不上传密码、不在插件层做网络请求——浏览行为全部发生在你自己的浏览器里。
 
+## 版本兼容（重要）
+
+| 插件版本 | DSH 版本 | 浏览器工具面 |
+|---|---|---|
+| **0.2.x（当前）** | `>=0.2.0-rc.1 <0.3.0` | 只有 `browser_index` / `browser_call` 两个工具，`browser_call` 里执行 `opencli.run` / `act.*` / `script.evaluate` 等动作 |
+| 0.1.x（旧） | `>=0.1.2-rc.1 <0.2.0` | 旧扁平工具 `browser_open` / `browser_opencli_status` / `browser xhs …` |
+
+0.2.0 起技能正文按 DSH 0.2.x 重写：所有操作都走 `browser_index` / `browser_call`，发布由 opencli 的 `xiaohongshu publish` 适配器一次完成（`--card-text` 文字配图、`--images` 本地图片、`--topics`、`--draft` 草稿）。**不要**在 0.2.x 上用 0.1.x 的命令写法。
+
 ## 技能能做什么
 
 | 能力 | 说明 |
 |---|---|
-| 发布图文笔记 | 生成 3:4 封面卡片 → 上传图片 → 填标题/正文/话题 → **草稿确认制** → 调用 `xhs-publish-btn` 组件发布 |
-| 草稿确认流程 | 先存草稿让用户预览确认，确认后再发正式版（默认流程） |
-| 审核 / 限流处理 | 查「笔记状态」、看「查看修改建议」违规详情、删除重发合规修改版、App 申诉入口 |
-| 发评论 / 查评论 | 带 `xsec_token` 的笔记页打开、发评论、评论管理页查看/删除；置顶需 App 操作（网页端不支持） |
-| 配图模板 | `scripts/gen_cards.cjs`：Playwright 渲染 3:4（1080×1440）提示卡，可改内容直接出图 |
+| 发布图文笔记 | 文字配图卡片（`--card-text` + `--card-style`，21 种样式）或本地图片（`--images`，≤9 张）→ 标题/正文/话题 → 草稿确认 → 正式发布 |
+| 草稿确认流程 | 先 `--draft` 存草稿让用户预览确认，确认后去掉 `--draft` 发正式版（默认流程） |
+| 审核 / 限流处理 | `creator-notes` / `creator-note-detail` 查状态与数据、`note` 查公开页、`delete-note`（默认 dry-run）删除重发、App 申诉入口 |
+| 评论 | `comments` 读评论（需带 `xsec_token` 的完整 URL）、UI 路径发评论、评论管理页删除；置顶需 App（网页端不支持） |
+| 配图模板 | 首选 `--card-text`；自定义品牌卡片用 `scripts/gen_cards.cjs`（Playwright 渲染 1080×1440，自动从 DSH profile 找 playwright） |
 
 ## 环境要求
 
-- **Chrome**：已登录 `creator.xiaohongshu.com`（发布）与 `www.xiaohongshu.com`（评论）
-- **opencli**：daemon 运行中 + Browser Bridge 扩展 **v1.0.27+**（v1.0.23 有 fileChooser 上传 bug）
-- **playwright**（仅配图脚本需要）：`~/.dsh/profiles/web/node_modules/playwright` 或全局安装
-- Windows / macOS 均可
+- **DSH 0.2.x**（本插件 `engines.dsh: >=0.2.0-rc.1 <0.3.0`）；
+- **Chrome**：已登录 `creator.xiaohongshu.com`（发布）与 `www.xiaohongshu.com`（评论）；
+- **opencli**：daemon 运行中 + Browser Bridge 扩展 **v1.0.27+**（v1.0.23 有 fileChooser 上传 bug），由浏览器插件 `opencli.*` 动作调用；
+- **playwright**（仅 `scripts/gen_cards.cjs` 需要），脚本会自动在 `~/.dsh/profiles/web/node_modules` 里找；
+- Windows / macOS 均可。
 
 ## 安装
 
@@ -37,8 +47,8 @@ dsh plugin --profile web add .                                                  
 
 ## 首次使用
 
-1. 确认 opencli 扩展已连接：对话里让模型检查，或自己跑 `opencli doctor`；
-2. 确认 Chrome 已登录小红书创作平台；
+1. 确认 opencli 扩展已连接：`browser_call {action:"opencli.status"}` 里出现 `[OK] Extension: connected`（或自己跑 `opencli doctor`）；
+2. 确认 Chrome 已登录小红书创作平台（`opencli xiaohongshu whoami` 能返回账号）；
 3. 把文案与配图交给模型即可，发布前会先存草稿请你确认。
 
 ## 安全

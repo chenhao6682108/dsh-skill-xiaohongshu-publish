@@ -1,17 +1,43 @@
 // 小红书配图卡片生成器（3:4 / 1080x1440）
 // 用法：node gen_cards.cjs [输出目录]
 //   输出目录默认 ./out（相对当前工作目录）；也可用环境变量 XHS_OUT 指定。
-// 依赖：playwright（如未全局安装，可用 NODE_PATH 指向含 playwright 的 node_modules）。
 // 说明：cards 里的内容只是「示例」，按你的笔记主题改写 title/items/flow 即可；
 //       每个卡片会渲染成 HTML 再截图，产出 <name>.png。
+//
+// playwright 依赖：按顺序尝试
+//   1) 当前目录及父目录的 node_modules（普通 require）
+//   2) NODE_PATH 指向的 node_modules
+//   3) DSH 的 web profile（~/.dsh/profiles/web/node_modules）
+//   4) 全局 npm 安装（%APPDATA%\npm\node_modules）
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-let chromium;
-try {
-  ({ chromium } = require('playwright'));
-} catch (e) {
-  console.error('未找到 playwright。请先安装（npm i playwright）或把 NODE_PATH 指向含 playwright 的 node_modules。');
+function loadChromium() {
+  const candidates = [
+    'playwright',
+    path.join(os.homedir(), '.dsh', 'profiles', 'web', 'node_modules', 'playwright'),
+    path.join(process.env.APPDATA || '', 'npm', 'node_modules', 'playwright'),
+  ];
+  if (process.env.NODE_PATH) {
+    for (const dir of process.env.NODE_PATH.split(path.delimiter).filter(Boolean)) {
+      candidates.push(path.join(dir, 'playwright'));
+    }
+  }
+  for (const candidate of candidates) {
+    try {
+      return require(candidate).chromium;
+    } catch {
+      // try the next location
+    }
+  }
+  return null;
+}
+
+const chromium = loadChromium();
+if (!chromium) {
+  console.error('未找到 playwright。请先安装（npm i playwright），或设置 NODE_PATH 指向含 playwright 的 node_modules。');
+  console.error('已尝试：本地 node_modules、NODE_PATH、~/.dsh/profiles/web/node_modules、%APPDATA%\\npm\\node_modules');
   console.error('当前工作目录：' + process.cwd());
   process.exit(1);
 }

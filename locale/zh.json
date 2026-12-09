@@ -1,7 +1,7 @@
 {
   "name": "dsh-skill-xiaohongshu-publish",
-  "tagline": "用本机 Chrome 发布与管理小红书笔记",
-  "description": "小红书（RedNote）笔记发布工具包：生成 3:4 封面卡片、上传图片、填写标题正文与话题、草稿确认制发布、处理审核/限流申诉、发评论与查评论——全程复用本机已登录的 Chrome（opencli Browser Bridge），不保存任何账号凭据。",
+  "tagline": "用本机 Chrome 发布与管理小红书笔记（适配 DSH 0.2.x）",
+  "description": "小红书（RedNote）笔记发布工具包，适配 DSH 0.2.x 的 browser_index / browser_call 工具面：前置检查（opencli daemon + 扩展 + 登录态）、文字配图卡片或本地图片、标题/正文/话题、草稿确认制发布、审核与限流处理、发评论与查评论——全程复用本机已登录的 Chrome，不保存任何账号凭据。",
   "homepage": "https://github.com/chenhao6682108/dsh-skill-xiaohongshu-publish",
   "license": "MIT"
 }
